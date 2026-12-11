@@ -115,3 +115,7 @@ textarea { resize:vertical }
   .trust .wrap { justify-content:flex-start }
 }
 @media(prefers-reduced-motion:reduce) { *,*::before,*::after { transition:none!important; animation:none!important } }
+
+.brand-logo { display:block; width:62px; height:auto; border-radius:6px; flex:none }
+.hero-logo { display:block; width:100%; height:auto; border-radius:18px; box-shadow:0 20px 45px #0005 }
+.hero-art.hero-brand { aspect-ratio:auto; background:none }
