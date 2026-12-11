@@ -170,3 +170,11 @@ h1,h2 { letter-spacing:-.055em }
   .hero-art.hero-brand { max-width:350px }
   .brand-logo { width:38px; height:38px }
 }
+
+.menu { display:none }
+@media(max-width:800px) {
+  .nav-row { flex-wrap:wrap }
+  .menu:not([hidden]) { display:inline-flex }
+  #navigation { width:100%; flex-wrap:wrap; padding-bottom:12px }
+  #navigation[data-collapsed=true] { display:none }
+}
