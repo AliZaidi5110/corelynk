@@ -23,9 +23,10 @@ jobs:
           node-version: '22'
       - uses: actions/configure-pages@v5
         id: pages
-      - run: npm run build
+      - name: Build site
         env:
-          SITE_URL: ${{ steps.pages.outputs.base_url }}
+          PAGES_BASE_URL: ${{ steps.pages.outputs.base_url }}
+        run: SITE_URL="https://${PAGES_BASE_URL#*://}" npm run build
       - name: Prepare clean URLs
         run: |
           find dist -name '*.html' ! -name index.html ! -name 404.html -print0 |
