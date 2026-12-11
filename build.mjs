@@ -88,7 +88,7 @@ page('/500','Temporary problem | Corelynk','A temporary problem prevented this r
 
 const navItems = [['/about','About'],['/services','Services'],['/industries','Industries'],['/careers','Careers']];
 const logo = '<img class="brand-logo" src="/corelynk-mark.png" alt="" width="1188" height="1324"><span><strong>corelynk</strong><small>COMMUNICATIONS</small></span>';
-const org = {'@type':['Organization','ProfessionalService'],'@id':base+'/#company',name:company.name,url:base,telephone:company.phone,email:company.email,address:{'@type':'PostalAddress',streetAddress:'2nd Floor, Hassan Arcade, 871-B, People Colony No. 1, Main Chenab One Road',addressLocality:'Faisalabad',addressCountry:'PK'}};
+const org = {'@type':['Organization','ProfessionalService'],'@id':base+'/#company',name:company.name,url:base,telephone:company.phone,email:company.email,address:{'@type':'PostalAddress',streetAddress:company.streetAddress,addressLocality:'Faisalabad',addressCountry:'PK'}};
 const slugLabel = (segment) => segment.replaceAll('-', ' ').replace(/^./,(letter)=>letter.toUpperCase());
 function layout(path, item) {
   const url = base + (path==='/'?'/':path);

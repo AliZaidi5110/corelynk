@@ -9,7 +9,8 @@ export const company = {
   phone: '+92415389388',
   displayPhone: '041-5389388',
   email: 'info@corelynkcommunications.com',
-  address: '2nd Floor, Hassan Arcade, 871-B, People Colony No. 1, Main Chenab One Road, Faisalabad, Pakistan',
+  streetAddress: 'No. 1, Main Chen One Road',
+  get address() { return `${this.streetAddress}, Faisalabad, Pakistan`; },
   // Add confirmed company details here. Empty values stay off the website.
   whatsapp: '', shiftHours: '', scheduler: '', mapEmbed: '', photos: [],
   testimonials: [], vacancies: [], caseStudies: [], socials: []
