@@ -28,9 +28,6 @@ export const services = [
 export const industries = [
   ['utilities','Utilities','Support service enquiries and route complex account issues to the right team.'],
   ['telecoms','Telecoms','Handle service questions and qualify opportunities for your sales team.'],
-  ['solar','Solar','Qualify installation enquiries and schedule consultations.'],
-  ['retail','Retail','Handle order updates, delivery questions and returns enquiries.'],
-  ['home-services','Home services','Capture service enquiries and schedule appointments.']
 ];
 export const process = ['Discovery','Scripting & training','Pilot','Scale','Reporting'];
 export const faq = [
