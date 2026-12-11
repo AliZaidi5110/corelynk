@@ -1,0 +1,13 @@
+{
+  "name": "corelynk",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test",
+    "start": "node preview.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
