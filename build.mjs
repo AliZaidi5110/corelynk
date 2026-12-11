@@ -46,7 +46,7 @@ for (const [slug,title,description,kpis] of services) {
     block('Related services',cards(services.filter(([id])=>id!==slug).slice(0,3),'services'))+cta,
     [{'@type':'Service',name:title,description,areaServed:'United Kingdom',provider:{'@id':base+'/#company'}}]);
 }
-page('/industries','Industries We Support | Corelynk','See how contact centre support can work for UK utilities, telecoms, solar, retail and home services.',heading('Industries','Support for your sector','Shape coverage around the conversations your customers and prospects need.')+block('Explore industries',cards(industries,'industries'))+cta);
+page('/industries','Industries We Support | Corelynk','See how contact centre support can work for UK utilities and telecoms.',heading('Industries','Support for your sector','Shape coverage around the conversations your customers and prospects need.')+block('Explore industries',cards(industries,'industries'))+cta);
 for(const [slug,title,description] of industries) page('/industries/'+slug,title+' Contact Centre Support | Corelynk',description,
   heading('Industries',title+' contact centre support',description)+block('Plan your coverage','<p>During discovery, we map common questions, handover points, systems access and what agents need to record.</p>'+href('/services','Explore contact centre services ↗','text-link'))+cta);
 page('/why-outsource-to-pakistan','Why Outsource to Pakistan? | Corelynk','Explore UK shift overlap, talent, pilot planning and cost considerations when outsourcing contact centre operations to Pakistan.',
