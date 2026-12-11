@@ -1,4 +1,4 @@
-import { mkdir, cp, writeFile } from 'node:fs/promises';
+import { mkdir, cp, readFile, writeFile } from 'node:fs/promises';
 import { company, services, industries, process as steps, faq, articles } from './content/site.mjs';
 
 const base = new URL(process.env.SITE_URL || 'https://corelynkcommunications.com').href.replace(/\/$/, '');
@@ -20,7 +20,7 @@ const page = (path, title, description, body, schema = [], index = true) => page
 
 page('/', 'UK Contact Centre Outsourcing | Corelynk', 'Corelynk Communications provides UK-facing customer support, appointment setting and outbound sales from Faisalabad, Pakistan.', `
 <section class="hero"><div class="wrap hero-grid"><div><p class="eyebrow"><span class="dot"></span> Faisalabad, Pakistan · UK-facing operations</p><h1>Your UK customer connection, <em>based in Pakistan.</em></h1><p class="hero-copy">Outsource customer support, lead generation and appointment setting to a contact centre that works around your UK hours.</p><div class="actions">${quote}${href('/services','View services','button secondary')}</div></div>
-<div class="hero-art" aria-label="Illustration connecting UK businesses with Faisalabad contact centre operations" role="img"><div class="orb orb-outer"></div><div class="orb orb-inner"></div><div class="orbit-link"></div><span class="node node-uk"><i></i> UK businesses</span><span class="node node-pk"><i></i> Faisalabad operations</span><div class="art-mark"><b></b><b></b></div></div></div></section>
+<div class="hero-art hero-brand"><img class="hero-logo" src="/corelynk-logo.webp" width="1080" height="707" alt="Corelynk — Connecting What Matters" fetchpriority="high"></div></div></section>
 <div class="trust"><div class="wrap"><span>✓ &nbsp; UK shift coverage</span><span>✓ &nbsp; Quality monitoring</span><span>✓ &nbsp; Transparent reporting</span></div></div>
 ${block('Contact centre services', '<p class="intro">Build the right team for your customer and sales operations.</p>' + cards(services.slice(0,3),'services') + href('/services','See all services ↗','text-link'))}
 ${block('Why Corelynk?', '<div class="feature-grid"><div><h3>Prepared for UK conversations</h3><p>Training covers UK terminology, call etiquette and your own scripts.</p></div><div><h3>Capacity that grows with you</h3><p>Start with a pilot and add coverage when quality and volume support it.</p></div><div><h3>Visibility into delivery</h3><p>Agree call monitoring, access controls and reporting before launch.</p></div></div>', 'wash')}
@@ -83,7 +83,7 @@ page('/404','Page not found | Corelynk','This page could not be found.',heading(
 page('/500','Temporary problem | Corelynk','A temporary problem prevented this request.',heading('Website error','Something went wrong','Try again shortly or contact Corelynk by email.')+block('Email Corelynk',email),[],false);
 
 const navItems = [['/about','About'],['/services','Services'],['/industries','Industries'],['/careers','Careers']];
-const logo = '<span class="brand-mark" aria-hidden="true"><b></b><b></b></span><span><strong>corelynk</strong><small>COMMUNICATIONS</small></span>';
+const logo = '<img class="brand-logo" src="/corelynk-logo.webp" alt="" width="1080" height="707"><span><strong>corelynk</strong><small>COMMUNICATIONS</small></span>';
 const org = {'@type':['Organization','ProfessionalService'],'@id':base+'/#company',name:company.name,url:base,telephone:company.phone,email:company.email,address:{'@type':'PostalAddress',streetAddress:'2nd Floor, Hassan Arcade, 871-B, People Colony No. 1, Main Chenab One Road',addressLocality:'Faisalabad',addressCountry:'PK'}};
 const slugLabel = (segment) => segment.replaceAll('-', ' ').replace(/^./,(letter)=>letter.toUpperCase());
 function layout(path, item) {
@@ -99,6 +99,8 @@ function layout(path, item) {
 }
 await mkdir('dist',{recursive:true});
 await cp('public','dist',{recursive:true});
+const logoBytes = await readFile(new URL('./content/corelynk-logo.webp.base64', import.meta.url), 'utf8');
+await writeFile('dist/corelynk-logo.webp', Buffer.from(logoBytes.trim(), 'base64'));
 for(const [path,item] of pages) {
   const target = path==='/'?'dist/index.html':'dist'+path+'.html';
   await mkdir(target.slice(0,target.lastIndexOf('/')),{recursive:true});
