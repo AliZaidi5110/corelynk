@@ -74,7 +74,34 @@ page('/contact','Get a Free Quote | Corelynk Communications','Contact Corelynk C
 page('/careers','UK Shift Contact Centre Careers | Corelynk','Register your interest in UK-shift contact centre opportunities with Corelynk Communications in Faisalabad.',
  heading('Careers','Build your contact centre career','Register your interest in UK-shift customer support and sales work in Faisalabad.')+
  block('Working with Corelynk','<p>Campaign training covers customer communication, product knowledge and role-play. Shift schedules and role terms are discussed during recruitment.</p><p>There are currently no published vacancies. You can still register your interest for future opportunities.</p>')+
- block('Register your interest',enquiry(true),'wash'));
+ block('Register your interest',href('/apply','Apply Now','button'),'wash'));
+const applicationForm = `<form aria-label="Job application" id="job-application" action="mailto:hr@corelynkcommunications.com" method="post" enctype="text/plain">
+
+<div class="field-grid">
+<label>Full name <input name="Full name" autocomplete="name" maxlength="120" required></label>
+<label>Email address <input name="email" type="email" autocomplete="email" maxlength="254" required></label>
+<label>Phone number <input name="Phone number" type="tel" autocomplete="tel" maxlength="40"></label>
+<label>City <input name="City" autocomplete="address-level2" maxlength="120" required></label>
+<label>Role of interest <input name="Role of interest" maxlength="120" required></label>
+<label>Available for UK shifts? <select name="UK shift availability" required><option value="">Select availability</option><option>Yes</option><option>No</option><option>Let’s discuss</option></select></label>
+<label class="wide">Relevant experience <textarea name="Relevant experience" rows="5" maxlength="800"></textarea></label>
+</div>
+<p>This opens a draft in your email app. Review it and press Send to deliver your application to Corelynk HR. Leave out ID numbers, bank details and other sensitive information. See our <a href="/privacy-policy">privacy notice</a>.</p>
+<button class="button" type="submit">Open application email</button>
+</form>
+<script>
+document.getElementById('job-application').addEventListener('submit', (event) => {
+  event.preventDefault();
+  const fields = new FormData(event.currentTarget);
+  const body = Array.from(fields, ([name, value]) => name + ': ' + value).join(String.fromCharCode(13, 10));
+  window.location.href = 'mailto:hr@corelynkcommunications.com?subject=' +
+    encodeURIComponent('Corelynk job application') + '&body=' + encodeURIComponent(body);
+});
+</script>
+<p>Prefer email? Contact <a href="mailto:hr@corelynkcommunications.com">hr@corelynkcommunications.com</a>.</p>`;
+page('/apply','Apply Now | Corelynk Communications','Register your interest in working with Corelynk Communications.',
+ heading('Careers','Apply now','Complete the form below to send your details to Corelynk HR.')+
+ block('Your application',applicationForm,'wash'));
 page('/privacy-policy','Privacy Notice | Corelynk','How Corelynk uses information from business enquiries and careers submissions.',
  heading('Website information','Privacy notice','How we handle details you send to Corelynk.')+block('Enquiries and recruitment','<p>Corelynk Communications uses the contact, business and application details you provide to respond to enquiries and consider expressions of interest. Our hosting and email providers may process the information needed to deliver these messages. Our team handles submissions in Pakistan.</p><p>Please avoid sending identity documents or financial details through the website. For information about retention, access, corrections or deletion, email '+email+'.</p>'));
 page('/data-protection','Data Protection | Corelynk','Contact Corelynk Communications about campaign data handling or personal information.',
@@ -86,7 +113,7 @@ page('/terms','Website Terms | Corelynk','Information on service enquiries and q
 page('/404','Page not found | Corelynk','This page could not be found.',heading('404','Page not found','Check the address or return to the homepage.')+block('Find your way back',href('/','Go to homepage','button')),[],false);
 page('/500','Temporary problem | Corelynk','A temporary problem prevented this request.',heading('Website error','Something went wrong','Try again shortly or contact Corelynk by email.')+block('Email Corelynk',email),[],false);
 
-const navItems = [['/about','About'],['/services','Services'],['/industries','Industries'],['/careers','Careers']];
+const navItems = [['/about','About'],['/services','Services'],['/industries','Industries'],['/careers','Careers'],['/apply','Apply Now']];
 const logo = '<img class="brand-logo" src="/corelynk-mark.png" alt="" width="1188" height="1324"><span><strong>corelynk</strong><small>COMMUNICATIONS</small></span>';
 const org = {'@type':['Organization','ProfessionalService'],'@id':base+'/#company',name:company.name,url:base,telephone:company.phone,email:company.email,address:{'@type':'PostalAddress',streetAddress:company.streetAddress,addressLocality:'Faisalabad',addressCountry:'PK'}};
 const slugLabel = (segment) => segment.replaceAll('-', ' ').replace(/^./,(letter)=>letter.toUpperCase());
