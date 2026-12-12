@@ -86,16 +86,50 @@ const applicationForm = `<form aria-label="Job application" id="job-application"
 <label>Available for UK shifts? <select name="UK shift availability" required><option value="">Select availability</option><option>Yes</option><option>No</option><option>Let’s discuss</option></select></label>
 <label class="wide">Relevant experience <textarea name="Relevant experience" rows="5" maxlength="800"></textarea></label>
 </div>
-<p>This opens a draft in your email app. Review it and press Send to deliver your application to Corelynk HR. Leave out ID numbers, bank details and other sensitive information. See our <a href="/privacy-policy">privacy notice</a>.</p>
-<button class="button" type="submit">Open application email</button>
+<p>EmailJS processes your submission and delivers it to Corelynk HR. Leave out ID numbers, bank details and other sensitive information. See our <a href="/privacy-policy">privacy notice</a>.</p>
+<button class="button" type="submit">Submit application</button>
+<p id="application-status" role="status" aria-live="polite"></p>
+<noscript><p>Without JavaScript, the form opens your email app. Press Send there to submit.</p></noscript>
 </form>
 <script>
-document.getElementById('job-application').addEventListener('submit', (event) => {
+const applicationForm = document.getElementById('job-application');
+const applicationStatus = document.getElementById('application-status');
+const submitApplication = applicationForm.querySelector('button[type="submit"]');
+
+applicationForm.addEventListener('submit', async (event) => {
   event.preventDefault();
-  const fields = new FormData(event.currentTarget);
-  const body = Array.from(fields, ([name, value]) => name + ': ' + value).join(String.fromCharCode(13, 10));
-  window.location.href = 'mailto:hr@corelynkcommunications.com?subject=' +
-    encodeURIComponent('Corelynk job application') + '&body=' + encodeURIComponent(body);
+  if (submitApplication.disabled) return;
+
+  const fields = new FormData(applicationForm);
+  const message = Array.from(fields, ([name, value]) => name + ': ' + value).join(String.fromCharCode(10));
+  submitApplication.disabled = true;
+  applicationStatus.textContent = 'Sending your application…';
+
+  try {
+    const response = await fetch('https://api.emailjs.com/api/v1.0/email/send', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      signal: AbortSignal.timeout(15000),
+      body: JSON.stringify({
+        service_id: 'service_qycag2t',
+        template_id: 'template_envir3e',
+        user_id: 'CC6IpSTNYCfHLFZq2',
+        template_params: {
+          name: fields.get('Full name'),
+          email: fields.get('email'),
+          time: new Date().toISOString(),
+          message
+        }
+      })
+    });
+    if (!response.ok) throw new Error('EmailJS rejected the request');
+    applicationForm.reset();
+    applicationStatus.textContent = 'Your application was sent. Thank you for applying.';
+  } catch {
+    applicationStatus.textContent = 'We could not confirm delivery. Your details are still in the form. Try again or email HR using the link below.';
+  } finally {
+    submitApplication.disabled = false;
+  }
 });
 </script>
 <p>Prefer email? Contact <a href="mailto:hr@corelynkcommunications.com">hr@corelynkcommunications.com</a>.</p>`;
@@ -103,7 +137,7 @@ page('/apply','Apply Now | Corelynk Communications','Register your interest in w
  heading('Careers','Apply now','Complete the form below to send your details to Corelynk HR.')+
  block('Your application',applicationForm,'wash'));
 page('/privacy-policy','Privacy Notice | Corelynk','How Corelynk uses information from business enquiries and careers submissions.',
- heading('Website information','Privacy notice','How we handle details you send to Corelynk.')+block('Enquiries and recruitment','<p>Corelynk Communications uses the contact, business and application details you provide to respond to enquiries and consider expressions of interest. Our hosting and email providers may process the information needed to deliver these messages. Our team handles submissions in Pakistan.</p><p>Please avoid sending identity documents or financial details through the website. For information about retention, access, corrections or deletion, email '+email+'.</p>'));
+ heading('Website information','Privacy notice','How we handle details you send to Corelynk.')+block('Enquiries and recruitment','<p>Corelynk Communications uses the contact, business and application details you provide to respond to enquiries and consider expressions of interest. Our hosting and email providers may process the information needed to deliver these messages. The job application form uses EmailJS to send the submitted details to Corelynk HR. Our team handles submissions in Pakistan.</p><p>Please avoid sending identity documents or financial details through the website. For information about retention, access, corrections or deletion, email '+email+'.</p>'));
 page('/data-protection','Data Protection | Corelynk','Contact Corelynk Communications about campaign data handling or personal information.',
  heading('Website information','Data protection','For campaign data handling enquiries, contact our Faisalabad office.')+block('Discuss your campaign requirements','<p>Talk to us about data access, retention, operating locations and escalation requirements before agreeing campaign scope.</p><p>'+email+'</p>'));
 page('/cookie-policy','Cookie Notice | Corelynk','Information about cookies and spam protection on the Corelynk website.',
